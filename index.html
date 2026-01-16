@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>何姿穎｜個人作品集（頁面切換）</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Noto Sans TC",Arial,sans-serif;}
+body{background:#fff5f8;color:#5a3a42;line-height:1.6;overflow-x:hidden;}
+nav{background:linear-gradient(90deg,#f8b6c8,#f3a6be);padding:15px 0;position:sticky;top:0;}
+nav ul{display:flex;justify-content:center;list-style:none;}
+nav ul li{margin:0 18px;}
+nav ul li a{text-decoration:none;color:#5a3a42;font-weight:bold;cursor:pointer;}
+nav ul li a:hover{color:#fff;}
+
+.page{
+  min-height:100vh;
+  padding:60px 20px;
+  display:none;
+  animation:fade .5s ease;
+}
+.page.active{display:block;}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+.container{max-width:1000px;margin:auto;}
+h1,h2{margin-bottom:20px;}
+
+.home{display:flex;align-items:center;gap:40px;}
+.home img{width:300px;border-radius:20px;box-shadow:0 8px 20px rgba(248,182,200,.6);}
+
+.works{display:flex;flex-wrap:wrap;gap:25px;}
+.work-item{
+  flex:1 1 calc(50% - 25px);
+  background:#ffe0ea;
+  padding:20px;
+  border-radius:20px;
+  box-shadow:0 6px 15px rgba(243,166,190,.4);
+  transition:.3s;
+}
+.work-item img{width:100%;border-radius:15px;margin-bottom:10px;}
+
+.about p{margin-bottom:10px;font-size:17px;}
+
+@media screen and (max-width:800px){
+  .home{flex-direction:column;text-align:center;}
+  .home img{width:80%;}
+  .work-item{flex:1 1 100%;}
+}
+@media screen and (max-width:400px){
+  nav ul{flex-direction:column;align-items:center;}
+  nav ul li{margin:8px 0;}
+  .works{flex-direction:column;}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<ul>
+<li><a onclick="showPage('home')">首頁</a></li>
+<li><a onclick="showPage('works')">作品</a></li>
+<li><a onclick="showPage('about')">關於我</a></li>
+</ul>
+</nav>
+
+<!-- 首頁 -->
+<section id="home" class="page active">
+<div class="container home">
+<div>
+<h1>何姿穎｜個人作品集</h1>
+<p>從台北下來台南唸書，喜歡繪畫、設計與迷因文化。</p>
+</div>
+<img src="https://picsum.photos/400/300?random=2">
+</div>
+</section>
+
+<!-- 作品 -->
+<section id="works" class="page">
+<div class="container">
+<h2>我的作品（梗圖示意）</h2>
+<div class="works">
+
+<div class="work-item">
+<img src="https://i.imgflip.com/30b1gx.jpg">
+<p>我畫畫前的精神狀態</p>
+</div>
+
+<div class="work-item">
+<img src="https://i.imgflip.com/1bij.jpg">
+<p>交作業前一晚的我</p>
+</div>
+
+<div class="work-item">
+<img src="https://i.imgflip.com/26am.jpg">
+<p>老師說「這個可以加分」</p>
+</div>
+
+<div class="work-item">
+<img src="https://i.imgflip.com/4acd7j.png">
+<p>RWD 終於不跑版</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- 關於我 -->
+<section id="about" class="page">
+<div class="container about">
+<h2>關於我</h2>
+<p>姓名：何姿穎</p>
+<p>從台北下來台南唸書</p>
+<p>喜歡繪畫、聽音樂</p>
+<p>聯絡方式：0900123456</p>
+</div>
+</section>
+
+<script>
+function showPage(pageId){
+  document.querySelectorAll('.page').forEach(p=>{
+    p.classList.remove('active');
+  });
+  document.getElementById(pageId).classList.add('active');
+}
+
+document.querySelectorAll('.work-item').forEach(item=>{
+  item.addEventListener('mouseenter',()=>item.style.transform='scale(1.05)');
+  item.addEventListener('mouseleave',()=>item.style.transform='scale(1)');
+});
+</script>
+
+</body>
+</html>
